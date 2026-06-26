@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kiira Race</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gameContainer">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+    <!-- HUD Atas -->
+    <div id="hud">
+        <div class="hud-left">
+            <div class="hud-item">⭐ <span id="starCount">0</span>/50</div>
+            <div class="hud-item">⏱️ <span id="timerDisplay">03:00</span></div>
+        </div>
+        <div class="hud-right">
+            <button class="pause-btn" id="pause-btn">⏸️</button>
+        </div>
+    </div>
+
+    <!-- Dashboard Speedometer -->
+    <div id="dashboard">
+        <div class="gauge" id="rpm-gauge">
+            <span class="gauge-label">RPM</span>
+            <div class="needle" id="rpm-needle"></div>
+        </div>
+        <div class="gauge" id="boost-gauge">
+            <span class="gauge-label">BOOST</span>
+            <div class="needle" id="boost-needle"></div>
+        </div>
+    </div>
+
+    <!-- Kontrol Tombol (KIRI: Gas/Rem, KANAN: Boost) -->
+    <div id="controls">
+        <div class="control-column left-col">
+            <button class="pedal gas" id="btn-gas"><span class="text-label">GAS</span></button>
+            <button class="pedal brake" id="btn-brake"><span class="text-label">REM</span></button>
+        </div>
+        <div class="control-column right-col">
+            <button class="pedal boost-btn" id="btn-boost"><span class="text-label">BOOST</span></button>
+        </div>
+    </div>
+
+    <!-- Overlay Pause/Resume -->
+    <div id="pause-overlay">
+        <h2>⏸️ DILANJUTKAN</h2>
+        <p>Game sedang dijeda.</p>
+        <button class="btn btn-play" id="resume-btn">▶️ LANJUTKAN</button>
+    </div>
+
+    <!-- Menu UI -->
+    <div id="ui-overlay">
+        <div class="menu-box active" id="main-menu">
+            <h1>🏎️ Kiira Race</h1>
+            <p style="margin-bottom: 15px; font-size: 14px; color: #95a5a6;">Kumpulkan 50 Bintang dalam 3 Menit!</p>
+            <button class="btn btn-play" id="play-btn">▶ MAIN</button>
+            <div style="text-align: left; margin: 15px 0 5px 0; color: #ecf0f1; font-size: 14px;">🗺️ 5 TANTANGAN:</div>
+            <div id="challenge-list">
+                <button class="challenge-btn" data-level="0">Lv.1 <span class="stars">☆☆☆</span></button>
+                <button class="challenge-btn" data-level="1">Lv.2 <span class="stars">☆☆☆</span></button>
+                <button class="challenge-btn" data-level="2">Lv.3 <span class="stars">☆☆☆</span></button>
+                <button class="challenge-btn" data-level="3">Lv.4 <span class="stars">☆☆☆</span></button>
+                <button class="challenge-btn" data-level="4">Lv.5 <span class="stars">☆☆☆</span></button>
+            </div>
+            <button class="btn btn-setting" id="settings-btn">⚙️ PENGATURAN</button>
+            <button class="btn btn-music" id="music-btn">🎵 MUSIK: ON</button>
+        </div>
+        <div class="menu-box" id="settings-menu">
+            <h2>⚙️ PENGATURAN</h2>
+            <p style="margin-bottom: 20px; color: #bdc3c7;">Kontrol: Kiri (Gas/Rem), Kanan (Boost).</p>
+            <button class="btn btn-setting" id="back-btn">⬅ KEMBALI</button>
+        </div>
+    </div>
+
+    <!-- Overlay Selesai / Gagal -->
+    <div id="game-overlay">
+        <h2 id="result-title" style="color: #f1c40f;">SELESAI!</h2>
+        <div class="result-stars" id="result-stars-display">⭐⭐⭐</div>
+        <div style="font-size: 24px;">⭐ <span id="final-star-count">0</span> / 50</div>
+        <div class="result-time">Waktu: <span id="final-time">00:00</span></div>
+        <p id="result-status" style="margin: 10px 0; font-size: 18px; color: #2ecc71;">BERHASIL!</p>
+        <div class="overlay-btns">
+            <button class="btn btn-retry" id="retry-btn">🔄 ULANG</button>
+            <button class="btn btn-menu-back" id="menu-btn">🏠 KEMBALI</button>
+            <button class="btn btn-next" id="next-btn" style="display:none;">➡️ LANJUT</button>
+        </div>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
